@@ -29,9 +29,9 @@
 <script>
   // 夥伴成長樹（Google Apps Script 網頁應用程式）的網址；重建部署時要一起改
   var EXEC = 'https://script.google.com/macros/s/AKfycbyUOVXhIjlAD3TulYp2ksuNWOJOVG4Z8IjBXLjkAFV0t-QxYTspNFN2Y_Q2RS8uv6iI/exec';
-  // ?p=coach → 遊錢圖教練頁
+  // ?p=coach → 遊錢圖教練頁；?p=hq → 領航總部（3D，負責人專用）
   var p = new URLSearchParams(location.search).get('p');
-  document.getElementById('app').src = EXEC + (p === 'coach' ? '?p=coach' : '');
+  document.getElementById('app').src = EXEC + (p === 'coach' || p === 'hq' ? '?p=' + p : '');
 </script>
 </body>
 </html>
