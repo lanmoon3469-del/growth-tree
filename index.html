@@ -30,10 +30,10 @@
   // 夥伴成長樹（Google Apps Script 網頁應用程式）的網址；重建部署時要一起改
   var EXEC = 'https://script.google.com/macros/s/AKfycbyUOVXhIjlAD3TulYp2ksuNWOJOVG4Z8IjBXLjkAFV0t-QxYTspNFN2Y_Q2RS8uv6iI/exec';
   // ?p=coach → 遊錢圖教練頁；?p=hq → 領航總部（3D，負責人專用）
-  // ?c=一次性通行碼（成長樹 ⇄ 領航總部 切換時免重新登入）：轉給內頁後從網址列拿掉
-  var q = new URLSearchParams(location.search), p = q.get('p'), c = q.get('c'), arg = [];
+  // ?hk=一次性通行碼（成長樹 ⇄ 領航總部 切換時免重新登入）：轉給內頁後從網址列拿掉；參數名不能用 c（Google 會擋）
+  var q = new URLSearchParams(location.search), p = q.get('p'), c = q.get('hk'), arg = [];
   if (p === 'coach' || p === 'hq') arg.push('p=' + p);
-  if (c && /^[0-9a-f]{20,80}$/i.test(c)) arg.push('c=' + c);
+  if (c && /^[0-9a-f]{20,80}$/i.test(c)) arg.push('hk=' + c);
   document.getElementById('app').src = EXEC + (arg.length ? '?' + arg.join('&') : '');
   if (c && history.replaceState) history.replaceState(null, '', location.pathname + (arg[0] && arg[0].indexOf('p=') === 0 ? '?' + arg[0] : ''));
 </script>
